@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk to a Librarian - BookTrackr</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .contact-header {
+            text-align: center;
+            margin: 30px 0 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(74, 105, 189, 0.25);
+        }
+
+        .contact-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .contact-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: #4a69bd;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-button:hover {
+            background-color: #3c5aa8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .back-button i {
+            margin-right: 8px;
+        }
+
+        /* Contact Cards */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4a69bd, #3c5aa8);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .card-content {
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card.active .contact-info {
+            opacity: 1;
+            height: auto;
+            margin: 20px 0;
+        }
+
+        .contact-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #4a69bd;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .contact-card.active .contact-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-link:hover {
+            background: #3c5aa8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-header h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .faq-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #4a69bd;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #eef2f7;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 300px;
+        }
+
+        /* Response Time */
+        .response-time {
+            text-align: center;
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(74, 105, 189, 0.2);
+        }
+
+        .response-time h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .response-time p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .contact-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-section {
+                padding: 25px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .contact-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .contact-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .contact-card:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contact-container">
+        <!-- Back Button -->
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to BookTrackr
+        </a>
+
+        <!-- Header -->
+        <div class="contact-header">
+            <h1>Talk to a Librarian</h1>
+            <p>Get expert help with your research, citations, and finding resources. Click on any option to reveal
+                contact details!</p>
+        </div>
+
+        <!-- Contact Cards -->
+        <div class="contact-cards">
+            <div class="contact-card" onclick="toggleContact(this)">
+                <div class="card-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h2 class="card-title">Email Me</h2>
+                <p class="card-content">Send me an email and I'll respond within 24 hours</p>
+                <div class="contact-info">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span>messiahasiedu25@gmail.com</span>
+                </div>
+                <a href="mailto:messiahasiedu25@gmail.com" class="contact-link">
+                    <i class="fas fa-paper-plane"></i> Send Email
+                </a>
+            </div>
+
+            <div class="contact-card" onclick="toggleContact(this)">
+                <div class="card-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h2 class="card-title">Call Me</h2>
+                <p class="card-content">Call me directly during business hours (9AM - 5PM GMT)</p>
+                <div class="contact-info">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>+233 544 635 571</span>
+                </div>
+                <a href="tel:+233544635571" class="contact-link">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+            </div>
+
+            <div class="contact-card" onclick="toggleContact(this)">
+                <div class="card-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h2 class="card-title">WhatsApp</h2>
+                <p class="card-content">Message me on WhatsApp for quick responses</p>
+                <div class="contact-info">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+233 544 635 571</span>
+                </div>
+                <a href="https://wa.me/233544635571" target="_blank" class="contact-link">
+                    <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                </a>
+            </div>
+
+            <div class="contact-card" onclick="toggleContact(this)">
+                <div class="card-icon">
+                    <i class="fab fa-github"></i>
+                </div>
+                <h2 class="card-title">GitHub</h2>
+                <p class="card-content">Check out my coding projects and contributions</p>
+                <div class="contact-info">
+                    <i class="fab fa-github"></i>
+                    <span>asiedu-messiah</span>
+                </div>
+                <a href="https://github.com/asiedu-messiah" target="_blank" class="contact-link">
+                    <i class="fab fa-github"></i> View GitHub Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Response Time -->
+        <div class="response-time">
+            <h2>Quick Response Time</h2>
+            <p>I typically respond to emails within 24 hours, WhatsApp messages within a few hours, and phone calls
+                during business hours. Don't hesitate to reach out with any questions about research, citations, or
+                using library resources!</p>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our library services and resources</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>What are your response times?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>I typically respond to emails within 24 hours, WhatsApp messages within a few hours, and
+                            phone calls during business hours (9AM - 5PM GMT). For urgent matters, WhatsApp is the
+                            fastest way to reach me.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Can you help with research paper formatting?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, I can assist with various citation styles including APA, MLA, Chicago, and Harvard. I
+                            can help you format your references, in-text citations, and overall paper structure.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>How do I access electronic resources off-campus?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most of our electronic resources can be accessed remotely using your university credentials.
+                            If you're having trouble accessing any resources, contact me and I'll guide you through the
+                            process.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Can you help me find specific research materials?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! I can help you locate books, journal articles, databases, and other resources
+                            relevant to your research topic. Just provide me with details about your subject area and
+                            specific needs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Do you offer one-on-one research consultations?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, I offer personalized research consultations either in person or via video call. These
+                            sessions can help you develop research strategies, navigate databases, and refine your
+                            search techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 BookTrackr Library Management System | Librarian Contact</p>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle contact card details
+        function toggleContact(card) {
+            // Close all other contact cards
+            document.querySelectorAll('.contact-card').forEach(item => {
+                if (item !== card) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Toggle the clicked card
+            card.classList.toggle('active');
+        }
+
+        // Toggle FAQ items
+        function toggleFaq(item) {
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                if (faq !== item) {
+                    faq.classList.remove('active');
+                }
+            });
+
+            // Toggle the clicked FAQ item
+            item.classList.toggle('active');
+        }
+
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // In a real application, you would send this data to a server
+            // For this example, we'll just show an alert and reset the form
+
+            alert(`Thank you ${name}! Your message has been received. I will get back to you at ${email} soon.`);
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+        });
+
+        // Add animation on scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.contact-card');
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+            });
+
+            faqItems.forEach(item => {
+                item.style.opacity = '0';
+            });
+
+            setTimeout(function () {
+                cards.forEach((card, index) => {
+                    setTimeout(function () {
+                        card.style.opacity = '1';
+                    }, index * 200);
+                });
+
+                faqItems.forEach((item, index) => {
+                    setTimeout(function () {
+                        item.style.opacity = '1';
+                    }, index * 100 + 800);
+                });
+            }, 300);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookTrackr - Your Personal Library Manager</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --sidebar-width: 300px;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        .stats {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-section {
+            margin-bottom: 30px;
+        }
+
+        .feature-section h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .feature-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-btn span {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 50px;
+            padding: 5px 15px;
+            box-shadow: var(--shadow);
+            width: 300px;
+        }
+
+        .search-container input {
+            border: none;
+            padding: 10px;
+            width: 100%;
+            outline: none;
+            background: transparent;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: var(--gray);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            background: white;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #3aafd6;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #e30c70;
+        }
+
+        .btn-info {
+            background-color: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #3a86e4;
+        }
+
+        .btn-pdf {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-pdf:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-edit {
+            background-color: #f8961e;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #e18100;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            resize: vertical;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Books Grid Styles */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-cover {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .book-card:hover .book-cover img {
+            transform: scale(1.05);
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .book-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .book-author {
+            color: var(--gray);
+            margin-bottom: 10px;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .book-details {
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .book-details div {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .book-rating {
+            color: #f8961e;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .book-actions .btn {
+            flex: 1;
+            min-width: 70px;
+        }
+
+        /* Alert Styles */
+        .alert-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #b8b8b8;
+        }
+
+        /* Welcome Page */
+        #welcomePage {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+        }
+
+        .welcome-content {
+            max-width: 600px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .welcome-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .start-btn {
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .modal-content.large {
+            width: 70%;
+            max-width: 900px;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        #pdf-viewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .pdf-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            flex-direction: column;
+            gap: 15px;
+            color: var(--gray);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        #bookDetailsContent .book-cover-large {
+            display: block;
+            margin: 0 auto 20px;
+            max-width: 250px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+                padding: 15px 10px;
+            }
+
+            .sidebar-header h1,
+            .stats,
+            .feature-section h2,
+            .feature-btn span:not(.icon) {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 70px;
+            }
+
+            .sidebar-header {
+                justify-content: center;
+            }
+
+            .feature-btn {
+                justify-content: center;
+                padding: 15px 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar-header h1,
+            .stats,
+            .feature-section h2,
+            .feature-btn span:not(.icon) {
+                display: block;
+            }
+
+            .sidebar-header {
+                justify-content: flex-start;
+            }
+
+            .feature-btn {
+                justify-content: flex-start;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .book-actions {
+                flex-direction: column;
+            }
+
+            .book-actions .btn {
+                width: 100%;
+            }
+            
+            .modal-content.large {
+                width: 95%;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+
+            .sidebar,
+            .header,
+            .filters,
+            .form-container,
+            .book-actions {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .book-card {
+                break-inside: avoid;
+            }
+        }
+
+        .text-success {
+            color: #28a745;
+        }
+
+        .text-warning {
+            color: #ffc107;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="welcomePage">
+        <div class="welcome-content">
+            <h1>Welcome to BookTrackr</h1>
+            <p>Your personal library manager to track, organize, and access your book collection with ease.</p>
+            <button class="start-btn" onclick="hideWelcomePage()">Get Started</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">📚</div>
+                <h1>BookTrackr</h1>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span>Total Books:</span>
+                    <span id="totalBooks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Books Read:</span>
+                    <span id="booksRead">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Reading Goal:</span>
+                    <span id="readingGoal">0%</span>
+                </div>
+            </div>
+
+            <div class="feature-section">
+                <h2>Manage Library</h2>
+                <button class="feature-btn" onclick="showAddBookForm()">
+                    <span>➕</span>
+                    <span>Add New Book</span>
+                </button>
+                <button class="feature-btn" onclick="exportLibrary()">
+                    <span>📤</span>
+                    <span>Export Library</span>
+                </button>
+                <button class="feature-btn" onclick="importLibrary()">
+                    <span>📥</span>
+                    <span>Import Library</span>
+                </button>
+            </div>
+
+            <div class="feature-section">
+                <h2>Categories</h2>
+                <button class="feature-btn" onclick="filterByCategory('all')">
+                    <span>📁</span>
+                    <span>All Books</span>
+                </button>
+                <button class="feature-btn" onclick="filterByCategory('DCIT101')">
+                    <span>📖</span>
+                    <span>DCIT101</span>
+                </button>
+                <button class="feature-btn" onclick="filterByCategory('UGRC150')">
+                    <span>🔬</span>
+                    <span>UGRC150</span>
+                </button>
+                <button class="feature-btn" onclick="filterByCategory('DCIT103')">
+                    <span>🧪</span>
+                    <span>DCIT103</span>
+                </button>
+                <button class="feature-btn" onclick="filterByCategory('DCIT105')">
+                    <span>👤</span>
+                    <span>DCIT105</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="search-container">
+                    <span>🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search books..." oninput="filterBooks()">
+                </div>
+                <div>
+                    <button class="btn btn-primary" onclick="showAddBookForm()">Add Book</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="sortSelect">Sort By</label>
+                    <select id="sortSelect" onchange="sortBooks()">
+                        <option value="title">Title (A-Z)</option>
+                        <option value="title-desc">Title (Z-A)</option>
+                        <option value="author">Author (A-Z)</option>
+                        <option value="year">Year (Newest)</option>
+                        <option value="year-oldest">Year (Oldest)</option>
+                        <option value="rating">Rating (Highest)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter" onchange="filterBooks()">
+                        <option value="all">All</option>
+                        <option value="read">Read</option>
+                        <option value="unread">Unread</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter" onchange="filterBooks()">
+                        <option value="all">All Categories</option>
+                        <option value="DCIT101">DCIT101</option>
+                        <option value="UGRC150">UGRC150</option>
+                        <option value="DCIT103">DCIT103</option>
+                        <option value="DCIT105">DCIT105</option>
+                        <option value="Code">Code</option>
+                        <option value="DCIT102">DCIT102</option>
+                        <option value="DCIT104">DCIT104</option>
+                        <option value="STAT112">STAT112</option>
+                        <option value="ECON102">ECON102</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-container" id="addBookForm" style="display: none;">
+                <div class="form-header">
+                    <h2 id="formTitle">Add New Book</h2>
+                    <button class="close-btn" onclick="hideAddBookForm()">✕</button>
+                </div>
+                <form id="bookForm" onsubmit="handleBookFormSubmit(event)">
+                    <input type="hidden" id="bookId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookTitle">Title *</label>
+                            <input type="text" id="bookTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookAuthor">Author *</label>
+                            <input type="text" id="bookAuthor" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookYear">Publication Year</label>
+                            <input type="number" id="bookYear" min="1000" max="2030">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCategory">Category</label>
+                            <select id="bookCategory">
+                                <option value="DCIT101">DCIT101</option>
+                                <option value="UGRC150">UGRC150</option>
+                                <option value="DCIT103">DCIT103</option>
+                                <option value="DCIT105">DCIT105</option>
+                                <option value="Code">Code</option>
+                                <option value="DCIT102">DCIT102</option>
+                                <option value="DCIT104">DCIT104</option>
+                                <option value="STAT112">STAT112</option>
+                                <option value="ECON102">ECON102</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookRating">Rating (1-5)</label>
+                            <input type="number" id="bookRating" min="1" max="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookStatus">Status</label>
+                            <select id="bookStatus">
+                                <option value="unread">Unread</option>
+                                <option value="read">Read</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookCover">Cover Image URL</label>
+                            <input type="url" id="bookCover">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookPdf">PDF File Name</label>
+                            <input type="text" id="bookPdf" placeholder="book.pdf">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDescription">Description</label>
+                        <textarea id="bookDescription"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="hideAddBookForm()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="formSubmitBtn">Add Book</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="books-grid" id="booksGrid">
+                <div class="empty-state" id="emptyState">
+                    <div>📚</div>
+                    <h3>Your library is empty</h3>
+                    <p>Add your first book to get started!</p>
+                    <button class="btn btn-primary" onclick="showAddBookForm()">Add Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert-container" id="alertContainer"></div>
+
+    <div class="modal" id="pdfModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pdfTitle">Book PDF</h3>
+                <button class="close-btn" onclick="closeModal('pdfModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="pdf-loading" id="pdfLoading">
+                    <div class="spinner"></div>
+                    <p>Loading PDF...</p>
+                </div>
+                <iframe id="pdf-viewer" style="display: none;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="bookDetailsModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="bookDetailsTitle">Book Details</h3>
+                <button class="close-btn" onclick="closeModal('bookDetailsModal')">✕</button>
+            </div>
+            <div class="modal-body" id="bookDetailsContent">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample initial data - Using the books from your image
+        let books = JSON.parse(localStorage.getItem('books')) || [
+         {
+                id: 3,
+                title: "Programming Fundamentals",
+                author: "Brian W. Kernighan",
+                year: 2018,
+                category: "DCIT103",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/9641668-L.jpg",
+                pdf: "DCIT105+Maths for IT Professionals.pdf",
+                description: "A foundational text on the principles and practices of computer programming."
+            },
+            {
+                id: 4,
+                title: "Digital and Logic Systems Design",
+                author: "Morris Mano",
+                year: 2016,
+                category: "DCIT105",
+                rating: 4,
+                status: "read",
+                cover: "https://eloquentjavascript.net/img/cover.jpg",
+                pdf: "Computer Organization and Architecture 10th Edition - William Stalling.pdf",
+                description: "A classic textbook on digital logic design, essential for computer engineering students."
+            },
+            {
+                id: 5,
+                title: "Eloquent JavaScript",
+                author: "Marijn Haverbeke",
+                year: 2018,
+                category: "Code",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/8235116-L.jpg",
+                pdf: "Eloquent_JavaScript_small.pdf",
+                description: "A comprehensive and engaging guide to JavaScript programming, suitable for both beginners and experienced programmers."
+            },
+            {
+                id: 6,
+                title: "Office Productivity Tools",
+                author: "Michael Miller",
+                year: 2019,
+                category: "DCIT102",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/9251745-L.jpg",
+                pdf: "DCIT103.pdf",
+                description: "Learn how to use common office software applications to improve efficiency and productivity."
+            },
+            {
+                id: 7,
+                title: "Principles of Management",
+                author: "Ron White",
+                year: 2020,
+                category: "UGBS104",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/9872642-L.jpg",
+                pdf: "Principle of Management.pdf",
+                description: "An easy-to-understand guide to the components and workings of a computer's hardware."
+            },
+            {
+                id: 8,
+                title: "Introduction to Statistics and Probability",
+                author: "Robert Gould",
+                year: 2019,
+                category: "STAT112",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/8155421-L.jpg",
+                pdf: "STAT 112 Introduction to Probability and Statistics II Course Outline 2025.pdf",
+                description: "A thorough introduction to the concepts of statistics and probability, with real-world examples."
+            },
+            {
+                id: 9,
+                title: "Principles of Economics",
+                author: "N. Gregory Mankiw",
+                year: 2020,
+                category: "ECON102",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/8235283-L.jpg",
+                pdf: "Econ 102 - 2024_2025 Course Outline.pdf",
+                description: "A popular textbook that provides a concise and accessible introduction to the field of economics."
+            },
+             {
+                id: 10,
+                title: "Clean Code",
+                author: "Robert C. Martin",
+                year: 2020,
+                category: "DCIT104",
+                rating: 4,
+                status: "read",
+                cover: "https://covers.openlibrary.org/b/id/8235283-L.jpg",
+                pdf: "clean code.pdf",
+                description: "A popular textbook that provides a concise and accessible introduction to the field of Tech."
+            },
+        ];
+
+        // DOM Elements
+        const booksGrid = document.getElementById('booksGrid');
+        const emptyState = document.getElementById('emptyState');
+        const addBookForm = document.getElementById('addBookForm');
+        const formTitle = document.getElementById('formTitle');
+        const formSubmitBtn = document.getElementById('formSubmitBtn');
+        const bookIdInput = document.getElementById('bookId');
+        const totalBooksEl = document.getElementById('totalBooks');
+        const booksReadEl = document.getElementById('booksRead');
+        const readingGoalEl = document.getElementById('readingGoal');
+        const alertContainer = document.getElementById('alertContainer');
+        const pdfModal = document.getElementById('pdfModal');
+        const pdfViewer = document.getElementById('pdf-viewer');
+        const pdfTitle = document.getElementById('pdfTitle');
+        const pdfLoading = document.getElementById('pdfLoading');
+        const bookDetailsModal = document.getElementById('bookDetailsModal');
+        const bookDetailsContent = document.getElementById('bookDetailsContent');
+
+        // Initialize the app
+        function init() {
+            loadFiltersAndSort();
+            updateStats();
+            renderBooks();
+        }
+        
+        // Save filters and sort to localStorage
+        function saveFiltersAndSort() {
+            const filters = {
+                search: document.getElementById('searchInput').value,
+                status: document.getElementById('statusFilter').value,
+                category: document.getElementById('categoryFilter').value,
+                sort: document.getElementById('sortSelect').value
+            };
+            localStorage.setItem('booktrackr_filters', JSON.stringify(filters));
+        }
+
+        // Load filters and sort from localStorage
+        function loadFiltersAndSort() {
+            const filters = JSON.parse(localStorage.getItem('booktrackr_filters'));
+            if (filters) {
+                document.getElementById('searchInput').value = filters.search || '';
+                document.getElementById('statusFilter').value = filters.status || 'all';
+                document.getElementById('categoryFilter').value = filters.category || 'all';
+                document.getElementById('sortSelect').value = filters.sort || 'title';
+            }
+        }
+
+        // Render books to the grid
+        function renderBooks() {
+            booksGrid.innerHTML = '';
+            
+            const filteredAndSortedBooks = getFilteredAndSortedBooks();
+
+            if (filteredAndSortedBooks.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            filteredAndSortedBooks.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-cover">
+                        <img src="${book.cover || 'https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'}" alt="${book.title}">
+                        <div class="book-badge">${book.category}</div>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">by ${book.author}</p>
+                        <div class="book-details">
+                            <div>Published: ${book.year || 'N/A'}</div>
+                            <div class="book-rating">${getRatingStars(book.rating)}</div>
+                            <div>Status: <span class="${book.status === 'read' ? 'text-success' : 'text-warning'}">${book.status === 'read' ? 'Read' : 'Unread'}</span></div>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn btn-primary btn-sm" onclick="showBookDetails(${book.id})">Details</button>
+                            <button class="btn btn-edit btn-sm" onclick="editBook(${book.id})">Edit</button>
+                            ${book.pdf ? `<a href="${book.pdf}" target="_blank" class="btn btn-pdf btn-sm">📖 Open PDF</a>` : ''}
+                            <button class="btn btn-info btn-sm" onclick="toggleReadStatus(${book.id})">${book.status === 'read' ? 'Mark Unread' : 'Mark Read'}</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteBook(${book.id})">Delete</button>
+                        </div>
+                    </div>
+                `;
+                booksGrid.appendChild(bookCard);
+            });
+        }
+        
+        // Get filtered and sorted books
+        function getFilteredAndSortedBooks() {
+            let filteredBooks = [...books];
+
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const sortBy = document.getElementById('sortSelect').value;
+
+            // Filter
+            filteredBooks = filteredBooks.filter(book => {
+                const matchesSearch = book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm);
+                const matchesStatus = statusFilter === 'all' || book.status === statusFilter;
+                const matchesCategory = categoryFilter === 'all' || book.category === categoryFilter;
+                return matchesSearch && matchesStatus && matchesCategory;
+            });
+
+            // Sort
+            switch (sortBy) {
+                case 'title':
+                    filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                case 'title-desc':
+                    filteredBooks.sort((a, b) => b.title.localeCompare(a.title));
+                    break;
+                case 'author':
+                    filteredBooks.sort((a, b) => a.author.localeCompare(b.author));
+                    break;
+                case 'year':
+                    filteredBooks.sort((a, b) => (b.year || 0) - (a.year || 0));
+                    break;
+                case 'year-oldest':
+                    filteredBooks.sort((a, b) => (a.year || 0) - (b.year || 0));
+                    break;
+                case 'rating':
+                    filteredBooks.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                    break;
+            }
+
+            return filteredBooks;
+        }
+
+        // Get rating stars
+        function getRatingStars(rating) {
+            if (!rating) return 'Not rated';
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += i <= rating ? '★' : '☆';
+            }
+            return stars;
+        }
+
+        // Update statistics
+        function updateStats() {
+            totalBooksEl.textContent = books.length;
+            const readBooks = books.filter(book => book.status === 'read').length;
+            booksReadEl.textContent = readBooks;
+            const percentage = books.length > 0 ? Math.round((readBooks / books.length) * 100) : 0;
+            readingGoalEl.textContent = `${percentage}%`;
+        }
+
+        // Show add book form
+        function showAddBookForm() {
+            formTitle.textContent = 'Add New Book';
+            formSubmitBtn.textContent = 'Add Book';
+            bookIdInput.value = '';
+            document.getElementById('bookForm').reset();
+            addBookForm.style.display = 'block';
+        }
+        
+        // Show edit book form
+        function editBook(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+
+            formTitle.textContent = 'Edit Book';
+            formSubmitBtn.textContent = 'Update Book';
+            bookIdInput.value = book.id;
+            document.getElementById('bookTitle').value = book.title;
+            document.getElementById('bookAuthor').value = book.author;
+            document.getElementById('bookYear').value = book.year;
+            document.getElementById('bookCategory').value = book.category;
+            document.getElementById('bookRating').value = book.rating;
+            document.getElementById('bookStatus').value = book.status;
+            document.getElementById('bookCover').value = book.cover;
+            document.getElementById('bookPdf').value = book.pdf;
+            document.getElementById('bookDescription').value = book.description;
+
+            addBookForm.style.display = 'block';
+        }
+
+        // Hide add/edit book form
+        function hideAddBookForm() {
+            addBookForm.style.display = 'none';
+            document.getElementById('bookForm').reset();
+        }
+        
+        // Handle form submission
+        function handleBookFormSubmit(event) {
+            event.preventDefault();
+
+            const isEdit = !!bookIdInput.value;
+            const bookData = {
+                title: document.getElementById('bookTitle').value,
+                author: document.getElementById('bookAuthor').value,
+                year: document.getElementById('bookYear').value ? parseInt(document.getElementById('bookYear').value) : null,
+                category: document.getElementById('bookCategory').value,
+                rating: document.getElementById('bookRating').value ? parseInt(document.getElementById('bookRating').value) : null,
+                status: document.getElementById('bookStatus').value,
+                cover: document.getElementById('bookCover').value,
+                pdf: document.getElementById('bookPdf').value,
+                description: document.getElementById('bookDescription').value
+            };
+            
+            if (isEdit) {
+                const bookIndex = books.findIndex(b => b.id === parseInt(bookIdInput.value));
+                if (bookIndex > -1) {
+                    books[bookIndex] = { ...books[bookIndex], ...bookData };
+                    showAlert('Book updated successfully!', 'success');
+                }
+            } else {
+                bookData.id = Date.now();
+                books.push(bookData);
+                showAlert('Book added successfully!', 'success');
+            }
+
+            saveBooks();
+            renderBooks();
+            updateStats();
+            hideAddBookForm();
+        }
+
+        // Delete a book
+        function deleteBook(id) {
+            if (confirm('Are you sure you want to delete this book?')) {
+                books = books.filter(book => book.id !== id);
+                saveBooks();
+                renderBooks();
+                updateStats();
+                showAlert('Book deleted successfully!', 'success');
+            }
+        }
+
+        // Toggle read status
+        function toggleReadStatus(id) {
+            const book = books.find(book => book.id === id);
+            if (book) {
+                book.status = book.status === 'read' ? 'unread' : 'read';
+                saveBooks();
+                renderBooks();
+                updateStats();
+                showAlert(`Book marked as ${book.status === 'read' ? 'read' : 'unread'}!`, 'success');
+            }
+        }
+
+        // Filter books
+        function filterBooks() {
+            saveFiltersAndSort();
+            renderBooks();
+        }
+        
+        // Sort books
+        function sortBooks() {
+            saveFiltersAndSort();
+            renderBooks();
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            document.getElementById('categoryFilter').value = category;
+            filterBooks();
+        }
+
+        // Save books to localStorage
+        function saveBooks() {
+            localStorage.setItem('books', JSON.stringify(books));
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <span>${type === 'success' ? '✅' : '⚠️'}</span>
+                <span>${message}</span>
+            `;
+
+            alertContainer.appendChild(alert);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+
+        // Export library
+        function exportLibrary() {
+            const dataStr = JSON.stringify(books, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+
+            const exportFileDefaultName = 'booktrackr-library.json';
+
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+
+            showAlert('Library exported successfully!', 'success');
+        }
+
+        // Import library
+        function importLibrary() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+
+            input.onchange = e => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    try {
+                        const importedBooks = JSON.parse(e.target.result);
+                        if (Array.isArray(importedBooks)) {
+                            books = importedBooks;
+                            saveBooks();
+                            renderBooks();
+                            updateStats();
+                            showAlert('Library imported successfully!', 'success');
+                        } else {
+                            showAlert('Invalid file format!', 'error');
+                        }
+                    } catch (error) {
+                        showAlert('Error parsing file!', 'error');
+                    }
+                };
+
+                reader.readAsText(file);
+            };
+
+            input.click();
+        }
+
+        // Show book details modal
+        function showBookDetails(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+
+            bookDetailsModal.style.display = 'flex';
+            
+            bookDetailsContent.innerHTML = `
+                <img src="${book.cover || 'https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'}" alt="${book.title}" class="book-cover-large">
+                <h3>${book.title}</h3>
+                <p><strong>Author:</strong> ${book.author}</p>
+                <p><strong>Year:</strong> ${book.year || 'N/A'}</p>
+                <p><strong>Category:</strong> ${book.category}</p>
+                <p><strong>Status:</strong> ${book.status === 'read' ? 'Read' : 'Unread'}</p>
+                <p><strong>Rating:</strong> ${getRatingStars(book.rating)}</p>
+                ${book.description ? `<p><strong>Description:</strong> ${book.description}</p>` : ''}
+            `;
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Hide welcome page
+        function hideWelcomePage() {
+            document.getElementById('welcomePage').style.display = 'none';
+            localStorage.setItem('hasSeenWelcome', 'true');
+            init();
+        }
+
+        // Initialize the app when the page loads
+        window.onload = function () {
+            // Check if we should show the welcome page
+            const hasSeenWelcome = localStorage.getItem('hasSeenWelcome');
+            if (hasSeenWelcome) {
+                hideWelcomePage();
+            }
+        };
+    </script>
+</body>
+
+</html>
