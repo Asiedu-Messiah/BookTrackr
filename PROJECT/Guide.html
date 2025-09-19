@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Guide - BookTrackr</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .research-guide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .guide-header {
+            text-align: center;
+            margin: 30px 0 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(74, 105, 189, 0.2);
+        }
+
+        .guide-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .guide-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: #4a69bd;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-button:hover {
+            background-color: #3c5aa8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .back-button i {
+            margin-right: 8px;
+        }
+
+        /* Section Styles */
+        .guide-section {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 35px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eef2f7;
+        }
+
+        .guide-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f1f3f5;
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(74, 105, 189, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        /* Tip List */
+        .tip-list {
+            list-style-type: none;
+        }
+
+        .tip-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #f1f3f5;
+            display: flex;
+            align-items: flex-start;
+            transition: background-color 0.2s ease;
+            border-radius: 8px;
+            padding-left: 10px;
+        }
+
+        .tip-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .tip-item:last-child {
+            border-bottom: none;
+        }
+
+        .tip-icon {
+            color: #4a69bd;
+            margin-right: 18px;
+            font-size: 1.3rem;
+            margin-top: 3px;
+            min-width: 24px;
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+        }
+
+        .resource-card:hover {
+            background: linear-gradient(135deg, #e8f4fc 0%, #e2ebf8 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+
+        .resource-desc {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            color: #4a69bd;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            background: rgba(74, 105, 189, 0.1);
+            border-radius: 6px;
+        }
+
+        .resource-link:hover {
+            color: white;
+            background: #4a69bd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(74, 105, 189, 0.2);
+        }
+
+        .resource-link i {
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Tools */
+        .interactive-tools {
+            background: linear-gradient(135deg, #4a69bd 0%, #3c5aa8 100%);
+            border-radius: 16px;
+            padding: 50px 35px;
+            color: white;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(74, 105, 189, 0.25);
+        }
+
+        .tools-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tool-card:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .tool-title {
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        .tool-btn {
+            background: white;
+            color: #4a69bd;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-btn:hover {
+            background: #f8f9fa;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Quick Tips Section */
+        .quick-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tip-card-icon {
+            width: 40px;
+            height: 40px;
+            background: #4a69bd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .tip-card-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .tip-card-content {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 30px;
+            color: #64748b;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.95rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .guide-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-icon {
+                margin-bottom: 20px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .guide-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .guide-section:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .guide-section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .guide-section:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .guide-section:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="research-guide-container">
+        <!-- Back Button -->
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to BookTrackr
+        </a>
+
+        <!-- Header -->
+        <div class="guide-header">
+            <h1>Student Research Guide</h1>
+            <p>Your comprehensive resource for effective studying, research methodologies, and academic success</p>
+        </div>
+
+        <!-- Quick Tips Section -->
+        <div class="quick-tips">
+            <div class="tip-card">
+                <div class="tip-card-header">
+                    <div class="tip-card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="tip-card-title">Study Smart</h3>
+                </div>
+                <p class="tip-card-content">Focus on understanding concepts rather than memorization. Connect new
+                    information to what you already know.</p>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-card-header">
+                    <div class="tip-card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="tip-card-title">Active Reading</h3>
+                </div>
+                <p class="tip-card-content">Engage with the material by asking questions, summarizing, and making
+                    predictions as you read.</p>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-card-header">
+                    <div class="tip-card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="tip-card-title">Retention Tips</h3>
+                </div>
+                <p class="tip-card-content">Review material within 24 hours to move information from short-term to
+                    long-term memory.</p>
+            </div>
+        </div>
+
+        <!-- Study Tips Section -->
+        <div class="guide-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h2 class="section-title">Time Management</h2>
+            </div>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Use the Pomodoro Technique: 25 minutes focused work, 5 minutes break</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Plan your week every Sunday evening to set priorities</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Prioritize tasks using the Eisenhower Matrix (urgent vs. important)</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Set specific, measurable goals for each study session</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Limit social media and distractions during study hours</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="guide-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+                <h2 class="section-title">Effective Note-Taking</h2>
+            </div>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Use the Cornell Note-Taking System for organized notes</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Create mind maps for complex topics and relationships</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Develop your own shorthand system to capture information faster</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Review notes within 24 hours for better retention</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Use color coding for different topics or concepts</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="guide-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h2 class="section-title">Research Strategies</h2>
+            </div>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Start with general references before specialized sources</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Use Boolean operators for database searches (AND, OR, NOT)</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Evaluate sources using the CRAAP test (Currency, Relevance, Authority, Accuracy,
+                        Purpose)</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Keep a research log to track sources and ideas</span>
+                </li>
+                <li class="tip-item">
+                    <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+                    <span>Use citation management tools like Zotero or Mendeley</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="guide-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="section-title">Recommended Resources</h2>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3 class="resource-title">Academic Databases</h3>
+                    <p class="resource-desc">Access scholarly articles and journals across various disciplines</p>
+                    <a href="#" class="resource-link">Explore Resources <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="resource-card">
+                    <h3 class="resource-title">Writing Center</h3>
+                    <p class="resource-desc">Get help with academic writing, citations, and paper structure</p>
+                    <a href="#" class="resource-link">Visit Writing Center <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="resource-card">
+                    <h3 class="resource-title">Reference Materials</h3>
+                    <p class="resource-desc">Dictionaries, encyclopedias, and other reference works</p>
+                    <a href="#" class="resource-link">Browse References <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="resource-card">
+                    <h3 class="resource-title">Video Tutorials</h3>
+                    <p class="resource-desc">Learn research techniques and tools through visual guides</p>
+                    <a href="#" class="resource-link">Watch Tutorials <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Tools Section -->
+        <div class="interactive-tools">
+            <h2 class="tools-title">Interactive Study Tools</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <h3 class="tool-title">Study Timer</h3>
+                    <button class="tool-btn" onclick="openTimer()">Start Timer</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-sticky-note"></i></div>
+                    <h3 class="tool-title">Flashcards</h3>
+                    <button class="tool-btn" onclick="openFlashcards()">Create Cards</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="tool-title">Goal Tracker</h3>
+                    <button class="tool-btn" onclick="openGoalTracker()">Set Goals</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 BookTrackr Library Management System | Research Guide</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tool Functions
+        function openTimer() {
+            alert('Study timer will open in a new window. This feature would help you manage your study sessions with timed intervals.');
+        }
+
+        function openFlashcards() {
+            alert('Flashcard creator will open. This tool would help you create and study with digital flashcards.');
+        }
+
+        function openGoalTracker() {
+            alert('Goal tracker will open. This feature would help you set and track your academic goals.');
+        }
+
+        // Add animation on scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.guide-section');
+
+            sections.forEach(section => {
+                section.style.opacity = '0';
+            });
+
+            setTimeout(function () {
+                sections.forEach((section, index) {
+                    setTimeout(function () {
+                        section.style.opacity = '1';
+                    }, index * 200);
+                });
+            }, 300);
+        });
+    </script>
+</body>
+
+</html>

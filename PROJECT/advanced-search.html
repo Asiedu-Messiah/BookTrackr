@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Search - Group 32 BookTrackr</title>
+    <style>
+        /* General Body and Container Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            background: #004d99; /* Dark blue for top bar */
+            color: #fff;
+            padding: 5px 0;
+        }
+
+        .utility-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: right;
+        }
+
+        .utility-nav ul li {
+            display: inline;
+            margin-left: 15px;
+        }
+
+        .utility-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo h1 {
+            margin: 0;
+            color: #004d99;
+            font-size: 1.8em;
+        }
+
+        .search-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .search-form {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            border: none;
+            padding: 10px;
+            width: 300px;
+        }
+
+        .search-options {
+            border: none;
+            border-left: 1px solid #ccc;
+            padding: 10px;
+            background: #f0f0f0;
+        }
+
+        .search-button {
+            border: none;
+            background: #007bff; /* Blue search button */
+            color: #fff;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .advanced-search-link {
+            margin-top: 5px;
+            text-decoration: none;
+            color: #007bff;
+            font-size: 0.9em;
+        }
+
+        .main-nav {
+            background: #007bff; /* Main blue color for nav */
+        }
+
+        .main-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .main-nav ul li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: background-color 0.3s;
+        }
+
+        .main-nav ul li a:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+        }
+
+        /* Main Content Styling */
+        main {
+            padding: 20px 0;
+        }
+
+        section {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #004d99;
+            border-bottom: 2px solid #004d99;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Advanced Search Specific Styles */
+        .advanced-search-section {
+            padding: 40px;
+        }
+
+        .advanced-search-form .search-field {
+            margin-bottom: 20px;
+        }
+
+        .advanced-search-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .advanced-search-form input[type="text"],
+        .advanced-search-form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Ensures padding doesn't affect total width */
+        }
+
+        .advanced-search-form .search-field-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .advanced-search-form .search-field-group .search-field {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button.primary {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .button.primary:hover {
+            background-color: #0056b3;
+        }
+
+        .button.secondary {
+            background-color: #6c757d;
+            color: #fff;
+            margin-left: 10px;
+        }
+
+        .button.secondary:hover {
+            background-color: #5a6268;
+        }
+
+
+        /* Footer Styling */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            color: #fff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+
+        address {
+            font-style: normal;
+            color: #ccc;
+        }
+
+        .social-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 1.1em;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #555;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <nav class="utility-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="login.html">Student/Staff Login</a></li>
+                        <li><a href="library-login.html">Library Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <h1>Group 32 BookTrackr</h1>
+                </div>
+
+                <div class="search-container">
+                    <form class="search-form">
+                        <input type="text" placeholder="Search articles, books, journals & more" class="search-input">
+                        <select class="search-options">
+                            <option>Search All</option>
+                            <option>Full text</option>
+                            <option>Journals</option>
+                            <option>Catalogue</option>
+                            <option>eBooks</option>
+                        </select>
+                        <button type="submit" class="search-button">Search</button>
+                    </form>
+                    <a href="advanced-search.html" class="advanced-search-link">Advanced search</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#ugcat">UGCat</a></li>
+                    <li><a href="members.html">Group Members</a></li>
+                    <li><a href="Guide.html">Research Guides</a></li>
+                    <li><a href="#past-exams">Past Exam Papers</a></li>
+                    <li><a href="data.html">Databases</a></li>
+                    <li><a href="man.html">eBooks</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="lib.html">Ask a Librarian</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="advanced-search-section">
+                <h2>Advanced Search</h2>
+                <p>Use the fields below to refine your search results.</p>
+                <form class="advanced-search-form">
+                    <div class="search-field">
+                        <label for="all-words">Find all these words:</label>
+                        <input type="text" id="all-words" name="all-words">
+                    </div>
+
+                    <div class="search-field">
+                        <label for="exact-phrase">Find this exact phrase:</label>
+                        <input type="text" id="exact-phrase" name="exact-phrase">
+                    </div>
+
+                    <div class="search-field">
+                        <label for="at-least-one">Find at least one of these words:</label>
+                        <input type="text" id="at-least-one" name="at-least-one">
+                    </div>
+
+                    <div class="search-field">
+                        <label for="none-of-these">Do not find these words:</label>
+                        <input type="text" id="none-of-these" name="none-of-these">
+                    </div>
+
+                    <div class="search-field-group">
+                        <div class="search-field">
+                            <label for="author">Author/Creator:</label>
+                            <input type="text" id="author" name="author">
+                        </div>
+                        <div class="search-field">
+                            <label for="title">Title:</label>
+                            <input type="text" id="title" name="title">
+                        </div>
+                    </div>
+
+                    <div class="search-field-group">
+                        <div class="search-field">
+                            <label for="publication-date">Publication Year:</label>
+                            <input type="text" id="publication-date" name="publication-date" placeholder="e.g., 2020">
+                        </div>
+                        <div class="search-field">
+                            <label for="resource-type">Resource Type:</label>
+                            <select id="resource-type" name="resource-type">
+                                <option value="">Any</option>
+                                <option value="book">Book</option>
+                                <option value="journal-article">Journal Article</option>
+                                <option value="thesis">Thesis</option>
+                                <option value="report">Report</option>
+                                <option value="ebook">eBook</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="sort-by">Sort Results by:</label>
+                        <select id="sort-by" name="sort-by">
+                            <option value="relevance">Relevance</option>
+                            <option value="date-newest">Date (Newest First)</option>
+                            <option value="date-oldest">Date (Oldest First)</option>
+                            <option value="author-a-z">Author (A-Z)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="button primary">Search</button>
+                    <button type="reset" class="button secondary">Clear Form</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Library Home</a></li>
+                        <li><a href="data.html">Database A-Z</a></li>
+                        <li><a href="man.html">Electronic Books</a></li>
+                        <li><a href="research.html">Research Commons</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="bor.html">Borrowing Services</a></li>
+                        <li><a href="res.html">Research Support</a></li>
+                        <li><a href="teach.html">Teaching Support</a></li>
+                        <li><a href="loan.html">Interlibrary Loan</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <address>
+                        DCIT104-BookTrackr<br>
+                        Phone: (+233) 544 635571<br>
+                        Email: group32@gmail.com
+                    </address>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#facebook">Facebook</a>
+                        <a href="#twitter">Twitter</a>
+                        <a href="#instagram">Instagram</a>
+                        <a href="#youtube">YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                 <p>&copy; 2025 DCIT104 BookTrackr. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Select the advanced search form
+            const advancedSearchForm = document.querySelector('.advanced-search-form');
+
+            // Add an event listener for the form submission
+            if (advancedSearchForm) {
+                advancedSearchForm.addEventListener('submit', (event) => {
+                    // Prevent the default form submission (page reload)
+                    event.preventDefault();
+
+                    // Collect all the form data
+                    const allWords = document.getElementById('all-words').value;
+                    const exactPhrase = document.getElementById('exact-phrase').value;
+                    const atLeastOne = document.getElementById('at-least-one').value;
+                    const noneOfThese = document.getElementById('none-of-these').value;
+                    const author = document.getElementById('author').value;
+                    const title = document.getElementById('title').value;
+                    const publicationDate = document.getElementById('publication-date').value;
+                    const resourceType = document.getElementById('resource-type').value;
+                    const sortBy = document.getElementById('sort-by').value;
+
+                    // Log the collected data to the console for demonstration
+                    console.log('Advanced Search Initiated with the following criteria:');
+                    console.log('All Words:', allWords);
+                    console.log('Exact Phrase:', exactPhrase);
+                    console.log('At Least One:', atLeastOne);
+                    console.log('None of These:', noneOfThese);
+                    console.log('Author:', author);
+                    console.log('Title:', title);
+                    console.log('Publication Year:', publicationDate);
+                    console.log('Resource Type:', resourceType);
+                    console.log('Sort By:', sortBy);
+
+                    // You can add a simple alert for a user-friendly confirmation
+                    alert('Search submitted! Check the console for the collected data.');
+                });
+            }
+
+            // --- Script for the main search bar on the index.html page ---
+            const mainSearchForm = document.querySelector('.search-form');
+            if (mainSearchForm) {
+                mainSearchForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    const searchInput = document.querySelector('.search-input').value;
+                    const searchOptions = document.querySelector('.search-options').value;
+
+                    console.log('Main Search Initiated:');
+                    console.log('Query:', searchInput);
+                    console.log('Option:', searchOptions);
+                    alert(`Performing a "${searchOptions}" search for: "${searchInput}"`);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
